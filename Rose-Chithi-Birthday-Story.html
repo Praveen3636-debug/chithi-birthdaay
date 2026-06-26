@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-motion="full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rose Chithi — A Birthday Story</title>
+<meta name="description" content="A cinematic birthday story for Chithi Rose">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Arima+Madurai:wght@400;700;800&family=Catamaran:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+/* ============================================================
+   ROSE CHITHI — A BIRTHDAY STORY
+   Design tokens
+   ============================================================ */
+:root{
+  --midnight:#1c0f1a;
+  --plum:#3a1f3d;
+  --wine:#7c1f3d;
+  --rose:#c9436b;
+  --rose-bright:#e8678c;
+  --blush:#f6d3de;
+  --gold:#d9a75c;
+  --gold-bright:#f0c884;
+  --ivory:#fbf3ec;
+  --ink:#241019;
+
+  --bg:var(--midnight);
+  --bg-soft:var(--plum);
+  --text:var(--ivory);
+  --text-soft:var(--blush);
+  --accent:var(--gold);
+  --accent-2:var(--rose);
+  --surface: rgba(255,246,238,0.06);
+  --surface-strong: rgba(255,246,238,0.1);
+  --border: rgba(217,167,92,0.25);
+
+  --font-display-en: 'Cormorant Garamond', serif;
+  --font-display-ta: 'Arima Madurai', serif;
+  --font-body: 'Catamaran', sans-serif;
+  --font-ui: 'Poppins', sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --vh: 1vh;
+}
+
+html[data-theme="day"]{
+  --bg:#fdf2f0;
+  --bg-soft:#fbe3e8;
+  --text:#3a1424;
+  --text-soft:#7c1f3d;
+  --surface: rgba(124,31,61,0.05);
+  --surface-strong: rgba(124,31,61,0.09);
+  --border: rgba(124,31,61,0.18);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .6s ease,color .6s ease;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--rose);color:var(--ivory);}
+
+h1,h2,h3{margin:0;font-weight:600;}
+.serif{font-family:var(--font-display-en);font-style:italic;}
+.tamil{font-family:var(--font-display-ta);font-style:normal;}
+.eyebrow{
+  font-family:var(--font-ui);
+  font-size:.72rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:.6em;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);display:inline-block;}
+
+.act{
+  position:relative;
+  min-height:100vh;
+  padding:7rem 6vw 6rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+}
+.act-inner{ position:relative; z-index:3; max-width:1180px; margin:0 auto; width:100%; }
+.act-num{
+  position:absolute; top:2.2rem; left:6vw;
+  font-family:var(--font-display-en); font-style:italic;
+  font-size:.95rem; color:var(--text-soft); opacity:.55;
+  letter-spacing:.05em; z-index:3;
+}
+.chapter-title{
+  font-family:var(--font-display-en);
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(2.4rem,5.5vw,4.6rem);
+  line-height:1.05;
+  margin:0 0 .3em;
+}
+.chapter-title .tamil-line{
+  display:block;
+  font-family:var(--font-display-ta);
+  font-style:normal;
+  font-weight:800;
+  font-size:.62em;
+  color:var(--gold-bright);
+  margin-bottom:.25em;
+}
+.lede{
+  max-width:46ch;
+  font-size:1.05rem;
+  line-height:1.75;
+  color:var(--text-soft);
+}
+
+/* ============ Fixed canvases & ambient layers ============ */
+#bg-canvas, #fx-canvas{
+  position:fixed; inset:0; width:100vw; height:100vh;
+  pointer-events:none; z-index:1;
+}
+#fx-canvas{ z-index:60; }
+.vignette{
+  position:fixed; inset:0; z-index:2; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,.35) 100%);
+  mix-blend-mode:multiply;
+}
+html[data-theme="day"] .vignette{ opacity:.25; }
+
+/* ============ Chapter spine nav ============ */
+#spine{
+  position:fixed; left:1.6rem; top:50%; transform:translateY(-50%);
+  z-index:80; display:flex; flex-direction:column; gap:.85rem;
+}
+#spine button{
+  width:30px; height:30px; border-radius:50%;
+  background:var(--surface); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display-en); font-style:italic; font-size:.62rem;
+  color:var(--text-soft); position:relative; transition:.35s;
+}
+#spine button .bud{
+  position:absolute; inset:-1px; border-radius:50%;
+  background:conic-gradient(var(--gold-bright),var(--rose) 40%,var(--gold-bright) 80%);
+  opacity:0; transition:opacity .5s;
+}
+#spine button span{ position:relative; z-index:2; }
+#spine button.active{ color:var(--ink); border-color:transparent; }
+#spine button.active .bud{ opacity:1; }
+#spine button:hover{ transform:scale(1.18); }
+@media (max-width:900px){ #spine{ display:none; } }
+
+/* ============ Control dock ============ */
+#dock{
+  position:fixed; bottom:1.4rem; left:50%; transform:translateX(-50%);
+  z-index:80; display:flex; gap:.5rem;
+  padding:.5rem; border-radius:999px;
+  background:var(--surface-strong);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+#dock button{
+  width:42px;height:42px;border-radius:50%;border:none;
+  background:transparent; font-size:1.15rem; color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  transition:.3s; position:relative;
+}
+#dock button:hover{ background:var(--surface); transform:translateY(-2px); }
+#dock button:focus-visible, button:focus-visible, a:focus-visible{
+  outline:2px solid var(--gold-bright); outline-offset:2px;
+}
+#dock .dock-label{
+  position:absolute; bottom:120%; left:50%; transform:translateX(-50%);
+  font-family:var(--font-ui); font-size:.65rem; white-space:nowrap;
+  background:var(--ink); color:var(--ivory); padding:.3em .6em;
+  border-radius:6px; opacity:0; pointer-events:none; transition:.25s;
+}
+#dock button:hover .dock-label{ opacity:1; }
+
+/* ============ Buttons & pills ============ */
+.btn{
+  font-family:var(--font-ui); font-weight:500; font-size:.85rem;
+  letter-spacing:.05em; text-transform:uppercase;
+  padding:.95em 1.8em; border-radius:999px; border:1px solid var(--accent);
+  background:transparent; color:var(--accent-bright,var(--gold-bright));
+  display:inline-flex; align-items:center; gap:.6em;
+  transition:.35s ease; position:relative; overflow:hidden;
+}
+.btn.solid{
+  background:linear-gradient(120deg,var(--rose),var(--wine));
+  border-color:transparent; color:var(--ivory);
+  box-shadow:0 8px 30px rgba(201,67,107,.35);
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(217,167,92,.25); }
+.btn.solid:hover{ box-shadow:0 14px 34px rgba(201,67,107,.5); }
+
+/* ============ Glass card ============ */
+.glass{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  backdrop-filter:blur(14px) saturate(130%);
+}
+
+/* ============ Toast ============ */
+#toast{
+  position:fixed; top:1.6rem; left:50%; transform:translateX(-50%) translateY(-140%);
+  z-index:200; padding:.85em 1.4em; border-radius:12px;
+  background:var(--ink); color:var(--ivory); font-family:var(--font-ui);
+  font-size:.85rem; box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:transform .5s cubic-bezier(.2,.9,.25,1.2);
+  border:1px solid var(--border);
+}
+#toast.show{ transform:translateX(-50%) translateY(0); }
+
+/* ============ Modal ============ */
+#modal-root{
+  position:fixed; inset:0; z-index:300; display:none;
+  align-items:center; justify-content:center; padding:2rem;
+  background:rgba(10,4,9,.72); backdrop-filter:blur(6px);
+}
+#modal-root.open{ display:flex; }
+.modal-card{
+  max-width:560px; width:100%; max-height:85vh; overflow:auto;
+  background:linear-gradient(160deg,var(--bg-soft),var(--bg));
+  border:1px solid var(--border); border-radius:22px;
+  padding:2.6rem 2.2rem; position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.modal-card .close{
+  position:absolute; top:1rem; right:1.2rem; background:none; border:none;
+  color:var(--text-soft); font-size:1.3rem;
+}
+.modal-card h3{ font-family:var(--font-display-en); font-style:italic; font-size:1.9rem; margin-bottom:.5rem; }
+.modal-card p{ line-height:1.8; color:var(--text-soft); }
+
+/* ============ Intro cinematic overlay ============ */
+#intro{
+  position:fixed; inset:0; z-index:500; background:#0d0509;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; text-align:center; padding:2rem;
+  transition:opacity 1.4s ease, visibility 1.4s;
+}
+#intro.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+#intro .rose-bloom{ width:140px; height:140px; margin-bottom:1.6rem; position:relative; }
+#intro .intro-title{
+  font-family:var(--font-display-ta); font-weight:800; color:var(--gold-bright);
+  font-size:clamp(1.5rem,4vw,2.6rem); opacity:0; margin-bottom:.4rem;
+}
+#intro .intro-sub{
+  font-family:var(--font-display-en); font-style:italic; color:var(--blush);
+  font-size:clamp(1rem,2vw,1.3rem); opacity:0;
+}
+#intro .skip-btn{
+  position:absolute; bottom:2rem; right:2rem;
+  font-family:var(--font-ui); font-size:.75rem; letter-spacing:.1em;
+  color:var(--text-soft); background:none; border:1px solid var(--border);
+  padding:.6em 1.1em; border-radius:999px; text-transform:uppercase;
+}
+
+/* ============ Rose (CSS-crafted 3D bloom) ============ */
+.rose3d{ position:relative; width:100%; height:100%; transform-style:preserve-3d; }
+.rose3d .petal{
+  position:absolute; left:50%; top:50%; width:46%; height:62%;
+  background:radial-gradient(circle at 35% 30%, var(--rose-bright), var(--wine) 70%, var(--ink) 130%);
+  border-radius:50% 8% 50% 8%;
+  transform-origin:bottom center;
+  box-shadow:inset 0 6px 14px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.25);
+}
+.rose3d .core{
+  position:absolute; left:50%; top:42%; width:26%; height:26%;
+  background:radial-gradient(circle at 40% 35%,var(--gold-bright),var(--rose) 70%);
+  border-radius:50%; transform:translate(-50%,-50%);
+  box-shadow:0 0 22px var(--gold-bright);
+}
+.rose3d .leaf{
+  position:absolute; width:30%; height:14%; background:linear-gradient(120deg,#3f7d4a,#234d2c);
+  border-radius:0 60% 0 60%;
+}
+
+/* ============================================================
+   ACT 1 — HERO
+   ============================================================ */
+.hero{ align-items:center; text-align:center; padding-top:5rem; }
+.hero .rose-stage{ width:min(340px,60vw); height:min(340px,60vw); margin:0 auto 1rem; }
+.hero h1{
+  font-family:var(--font-display-en); font-style:italic; font-weight:700;
+  font-size:clamp(2.6rem,8vw,6rem); line-height:1; margin:.2em 0;
+  background:linear-gradient(120deg,var(--gold-bright),var(--ivory) 50%,var(--rose-bright));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero .typed-line{
+  font-family:var(--font-display-ta); font-weight:700; color:var(--blush);
+  font-size:clamp(1.1rem,2.6vw,1.6rem); min-height:1.6em;
+}
+.hero .typed-line .cursor{ display:inline-block; width:2px; background:var(--gold-bright); margin-left:2px; animation:blink 1s step-end infinite; }
+@keyframes blink{ 50%{opacity:0;} }
+.today-badge{
+  display:inline-flex; margin:1.6rem auto 0; align-items:center; gap:.5em;
+  font-family:var(--font-ui); font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  font-size:.85rem; color:var(--ink); padding:.7em 1.4em; border-radius:999px;
+  background:linear-gradient(120deg,var(--gold-bright),var(--rose-bright));
+  box-shadow:0 14px 34px rgba(217,167,92,.35);
+  animation:badgePulse 2.4s ease-in-out infinite;
+}
+@keyframes badgePulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.05); } }
+.hero .cta-row{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.4rem; }
+.balloon{
+  position:absolute; bottom:-10%; width:46px; height:60px; border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+  opacity:.9;
+}
+.balloon::after{ content:""; position:absolute; left:50%; top:100%; width:1px; height:90px; background:rgba(255,255,255,.25); }
+
+/* ============================================================
+   ACT 2 — ABOUT
+   ============================================================ */
+.about-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:4rem; align-items:center; }
+@media (max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:2.5rem; } }
+.quote-carousel{ position:relative; min-height:220px; }
+.quote-card{
+  position:absolute; inset:0; padding:2.2rem; display:flex; flex-direction:column;
+  justify-content:center; opacity:0; transform:translateY(14px); transition:opacity .6s, transform .6s;
+}
+.quote-card.active{ position:relative; opacity:1; transform:translateY(0); }
+.quote-card p{ font-family:var(--font-display-ta); font-weight:700; font-size:clamp(1.15rem,2.2vw,1.55rem); color:var(--blush); line-height:1.6; margin:0; }
+.quote-card span{ display:block; margin-top:1rem; font-family:var(--font-ui); font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); }
+.carousel-dots{ display:flex; gap:.5rem; margin-top:1.2rem; }
+.carousel-dots button{ width:8px; height:8px; border-radius:50%; background:var(--border); border:none; }
+.carousel-dots button.active{ background:var(--gold-bright); width:22px; border-radius:5px; transition:.3s; }
+.family-icons{ position:absolute; inset:0; pointer-events:none; opacity:.5; }
+.family-icons span{ position:absolute; font-size:1.6rem; filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+
+/* ============================================================
+   ACT 3 — MEMORY TIMELINE
+   ============================================================ */
+.timeline{ position:relative; padding-left:2rem; }
+.timeline::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(var(--accent),transparent); }
+.tl-item{ position:relative; padding:0 0 3.2rem 2.4rem; opacity:0; transform:translateX(-18px); transition:opacity .7s,transform .7s; }
+.tl-item.in{ opacity:1; transform:translateX(0); }
+.tl-item::before{ content:""; position:absolute; left:-2.55rem; top:.3rem; width:14px; height:14px; border-radius:50%; background:var(--gold-bright); box-shadow:0 0 0 4px var(--bg),0 0 14px var(--gold-bright); }
+.tl-item h3{ font-family:var(--font-display-en); font-style:italic; font-size:1.6rem; color:var(--ivory); }
+.tl-item .tl-tamil{ font-family:var(--font-display-ta); font-weight:700; color:var(--gold-bright); font-size:.95rem; display:block; margin-bottom:.3rem; }
+.tl-item p{ color:var(--text-soft); line-height:1.7; max-width:56ch; }
+.tl-photo{ width:100%; max-width:220px; aspect-ratio:4/3; border-radius:12px; margin-top:.8rem; border:1px dashed var(--border); display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-size:.7rem; color:var(--text-soft); text-align:center; padding:.5rem; background:var(--surface); }
+
+/* ============================================================
+   ACT 4 — GALLERY
+   ============================================================ */
+.gallery-stage{ position:relative; height:420px; display:flex; align-items:center; justify-content:center; perspective:1400px; }
+.gallery-track{ position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.polaroid{
+  position:absolute; top:50%; left:50%; margin:-125px 0 0 -100px;
+  width:200px; height:250px; background:#fffaf4; border-radius:6px;
+  padding:14px 14px 46px; box-shadow:0 20px 50px rgba(0,0,0,.45); transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s;
+  cursor:pointer; color:#2a1320;
+}
+.polaroid .frame{ width:100%; height:170px; background:linear-gradient(135deg,var(--blush),var(--rose)); border-radius:3px; display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-size:.7rem; color:#fff; text-align:center; padding:.5rem; }
+.polaroid figcaption{ font-family:var(--font-hand); font-size:1.05rem; text-align:center; margin-top:.5rem; color:#5a2236; }
+.gallery-nav{ display:flex; justify-content:center; gap:1rem; margin-top:1.6rem; }
+.gallery-nav button{ width:42px; height:42px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:1.1rem; }
+
+/* ============================================================
+   ACT 5 — QUOTES GARDEN
+   ============================================================ */
+.quotes-garden{ columns:3 260px; column-gap:1.1rem; }
+@media (max-width:700px){ .quotes-garden{ columns:1; } }
+.petal-card{
+  break-inside:avoid; margin-bottom:1.1rem; padding:1.4rem 1.2rem; border-radius:14px;
+  background:var(--surface); border:1px solid var(--border); cursor:pointer;
+  transition:transform .35s, box-shadow .35s, background .35s;
+}
+.petal-card:hover{ transform:translateY(-4px) scale(1.02); background:var(--surface-strong); box-shadow:0 14px 30px rgba(201,67,107,.18); }
+.petal-card p{ font-family:var(--font-display-ta); font-weight:700; font-size:1.02rem; line-height:1.55; margin:0; color:var(--text); }
+
+/* ============================================================
+   ACT 6 — REASONS (FLIP CARDS)
+   ============================================================ */
+.reasons-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
+@media (max-width:1000px){ .reasons-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .reasons-grid{ grid-template-columns:1fr; } }
+.flip-card{ height:190px; perspective:1000px; }
+.flip-inner{ position:relative; width:100%; height:100%; transition:transform .7s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; cursor:pointer; }
+.flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+.flip-face{ position:absolute; inset:0; border-radius:16px; backface-visibility:hidden; padding:1.2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.flip-front{ background:linear-gradient(150deg,var(--surface-strong),var(--surface)); border:1px solid var(--border); }
+.flip-front .emoji{ font-size:1.8rem; margin-bottom:.5rem; }
+.flip-front p{ font-family:var(--font-ui); font-size:.82rem; color:var(--text-soft); margin:0; }
+.flip-back{ background:linear-gradient(150deg,var(--rose),var(--wine)); transform:rotateY(180deg); color:var(--ivory); }
+.flip-back p{ font-family:var(--font-display-en); font-style:italic; font-size:.95rem; line-height:1.5; margin:0; }
+
+/* ============================================================
+   ACT 7 — SURPRISE ROOM
+   ============================================================ */
+.surprise-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; }
+@media (max-width:900px){ .surprise-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:560px){ .surprise-grid{ grid-template-columns:repeat(2,1fr); } }
+.surprise-btn{
+  aspect-ratio:1; border-radius:18px; background:var(--surface); border:1px solid var(--border);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem;
+  color:var(--text); transition:.35s; position:relative; overflow:hidden;
+}
+.surprise-btn .ic{ font-size:1.7rem; }
+.surprise-btn span.lbl{ font-family:var(--font-ui); font-size:.62rem; letter-spacing:.04em; text-transform:uppercase; color:var(--text-soft); text-align:center; padding:0 .3rem; }
+.surprise-btn::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,var(--gold-bright),transparent 70%); opacity:0; transition:.35s; }
+.surprise-btn:hover::before{ opacity:.18; }
+.surprise-btn:hover{ transform:translateY(-4px); border-color:var(--accent); }
+
+/* ============================================================
+   ACT 8 — CAKE
+   ============================================================ */
+.cake-wrap{ display:flex; flex-direction:column; align-items:center; gap:1.6rem; }
+.cake3d{ position:relative; width:240px; height:220px; }
+.cake-tier{ position:absolute; left:50%; transform:translateX(-50%); border-radius:10px; box-shadow:inset 0 -10px 18px rgba(0,0,0,.25), 0 10px 24px rgba(0,0,0,.35); }
+.cake-tier.t1{ bottom:0; width:240px; height:90px; background:linear-gradient(180deg,var(--blush),var(--rose)); }
+.cake-tier.t2{ bottom:80px; width:170px; height:80px; background:linear-gradient(180deg,#fff2e6,var(--gold)); }
+.cake-tier.t3{ bottom:150px; width:110px; height:60px; background:linear-gradient(180deg,var(--blush),var(--rose-bright)); }
+.candle{ position:absolute; bottom:208px; width:7px; height:34px; background:linear-gradient(var(--ivory),var(--gold)); border-radius:3px; }
+.flame{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); width:10px; height:16px; background:radial-gradient(circle,#fff6cc,#ff9d3d 60%,transparent 100%); border-radius:50% 50% 50% 50%/60% 60% 40% 40%; animation:flicker 1.1s ease-in-out infinite alternate; }
+@keyframes flicker{ 0%{ transform:translateX(-50%) scale(1) rotate(-2deg);} 100%{ transform:translateX(-50%) scale(1.15) rotate(3deg);} }
+.cake3d.blown .flame{ animation:none; opacity:0; transition:opacity .4s; }
+.cake-slice{ position:absolute; right:-26px; bottom:6px; width:60px; height:60px; background:linear-gradient(135deg,var(--gold),var(--rose)); clip-path:polygon(0 100%,0 40%,100% 100%); opacity:0; transition:all .8s cubic-bezier(.2,.8,.2,1); }
+.cake3d.cut .cake-slice{ opacity:1; right:-90px; transform:translateY(10px) rotate(8deg); }
+.wish-row{ display:flex; gap:.7rem; margin-top:1rem; flex-wrap:wrap; justify-content:center; }
+.wish-row input{ font-family:var(--font-hand); font-size:1.1rem; padding:.7em 1.1em; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); min-width:240px; }
+.wish-msg{ font-family:var(--font-display-en); font-style:italic; color:var(--gold-bright); min-height:1.4em; }
+
+/* ============================================================
+   ACT 9 — ROSE GARDEN
+   ============================================================ */
+.garden{ position:relative; min-height:480px; }
+.garden-bed{ position:relative; display:flex; flex-wrap:wrap; gap:0; justify-content:center; align-items:flex-end; min-height:420px; padding-top:2rem; }
+.g-rose{ width:38px; height:38px; cursor:pointer; position:relative; margin:.4rem; transition:transform .3s; flex:0 0 auto; }
+.g-rose:hover{ transform:scale(1.25) translateY(-4px); }
+.g-rose .gp{ position:absolute; inset:0; border-radius:50% 0 50% 50%; background:radial-gradient(circle at 35% 30%,var(--rose-bright),var(--wine) 75%); box-shadow:0 4px 10px rgba(0,0,0,.3); }
+.g-rose .gp:nth-child(2){ transform:rotate(60deg) scale(.92); opacity:.92; }
+.g-rose .gp:nth-child(3){ transform:rotate(-60deg) scale(.92); opacity:.92; }
+.bfly{ position:absolute; font-size:1.4rem; animation:fly 14s linear infinite; opacity:.85; }
+@keyframes fly{ 0%{ transform:translate(-10vw,10vh) rotate(0deg);} 25%{ transform:translate(30vw,-6vh) rotate(8deg);} 50%{ transform:translate(60vw,8vh) rotate(-6deg);} 75%{ transform:translate(85vw,-4vh) rotate(6deg);} 100%{ transform:translate(110vw,10vh) rotate(0deg);} }
+.rose-tip{ position:fixed; transform:translate(-50%,-120%); background:var(--ink); color:var(--ivory); padding:.7em 1em; border-radius:10px; font-family:var(--font-display-ta); font-weight:700; font-size:.85rem; max-width:220px; text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.4); z-index:300; opacity:0; transition:opacity .3s,transform .3s; pointer-events:none; }
+.rose-tip.show{ opacity:1; transform:translate(-50%,-135%); }
+
+/* ============================================================
+   ACT 10 — FAMILY LOVE WALL
+   ============================================================ */
+.wall{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
+@media (max-width:900px){ .wall{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .wall{ grid-template-columns:1fr; } }
+.note{ background:var(--surface); border:1px solid var(--border); border-radius:4px 4px 16px 16px; padding:1.3rem; position:relative; }
+.note:nth-child(odd){ transform:rotate(-1.2deg); }
+.note:nth-child(even){ transform:rotate(1.2deg); }
+.note::before{ content:"❤"; position:absolute; top:-12px; left:50%; transform:translateX(-50%); color:var(--rose-bright); font-size:1.1rem; }
+.note .who{ font-family:var(--font-ui); font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.4rem; display:block; }
+.note p{ font-family:var(--font-hand); font-size:1.15rem; line-height:1.45; margin:0; color:var(--text); }
+.heart-rise{ position:absolute; color:var(--rose-bright); opacity:0; pointer-events:none; }
+
+/* ============================================================
+   ACT 11 — BIRTHDAY LETTER
+   ============================================================ */
+.letter{ max-width:680px; margin:0 auto; }
+.letter p{ font-family:var(--font-hand); font-size:clamp(1.15rem,2.2vw,1.45rem); line-height:1.8; color:var(--text); opacity:0; transform:translateY(10px); transition:opacity 1s, transform 1s, text-shadow 1s; margin-bottom:1.3rem; }
+.letter p.in{ opacity:1; transform:translateY(0); text-shadow:0 0 18px rgba(217,167,92,.25); }
+.letter .sign{ font-family:var(--font-display-en); font-style:italic; color:var(--gold-bright); font-size:1.4rem; margin-top:1rem; }
+
+/* ============================================================
+   ACT 12 — FINALE
+   ============================================================ */
+.finale{ text-align:center; align-items:center; }
+.finale h2{ font-family:var(--font-display-en); font-style:italic; font-size:clamp(2.2rem,6vw,4.2rem); margin-bottom:1rem; }
+.finale .lines p{ font-family:var(--font-display-ta); font-weight:700; color:var(--blush); font-size:clamp(1rem,2.2vw,1.4rem); opacity:0; transform:translateY(8px); transition:opacity .8s,transform .8s; margin:.4rem 0; }
+.finale .lines p.in{ opacity:1; transform:translateY(0); }
+.love-btn{
+  margin-top:2rem; font-family:var(--font-display-en); font-style:italic; font-size:clamp(1.1rem,2.6vw,1.6rem);
+  padding:1em 2.2em; border-radius:999px; border:none; color:var(--ivory);
+  background:linear-gradient(120deg,var(--rose),var(--wine),var(--gold));
+  background-size:200% auto; box-shadow:0 20px 60px rgba(201,67,107,.45);
+  animation:sheen 6s linear infinite;
+}
+@keyframes sheen{ to{ background-position:200% center; } }
+.finale .credit{ margin-top:2.4rem; font-family:var(--font-ui); font-size:.75rem; letter-spacing:.1em; color:var(--text-soft); opacity:.7; }
+.replay{ margin-top:1rem; font-family:var(--font-ui); font-size:.75rem; color:var(--text-soft); background:none; border:1px solid var(--border); padding:.5em 1em; border-radius:999px; }
+
+/* ============ Reduced motion & utility ============ */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+html[data-motion="calm"] #bg-canvas{ opacity:.35; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+</style>
+</head>
+<body>
+
+<!-- ===================== INTRO ===================== -->
+<div id="intro">
+  <div class="rose-bloom" id="introRose"></div>
+  <div class="intro-title tamil" id="introTitle">🌹 Happy Birthday My Dearest Chithi Rose 🌹</div>
+  <div class="intro-sub serif" id="introSub">"The most loving soul in our family."</div>
+  <button class="skip-btn" id="skipIntro">Skip ⏭</button>
+</div>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<nav id="spine" aria-label="Chapter navigation"></nav>
+
+<div id="dock">
+  <button id="themeToggle" aria-label="Toggle day and night mode"><span id="themeIcon">🌙</span><span class="dock-label" id="themeLabel">Night mode</span></button>
+  <button id="musicToggle" aria-label="Toggle music"><span id="musicIcon">🎵</span><span class="dock-label">Play music</span></button>
+  <button id="motionToggle" aria-label="Toggle calm motion"><span id="motionIcon">✨</span><span class="dock-label" id="motionLabel">Full effects</span></button>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="modal-root" role="dialog" aria-modal="true"></div>
+<audio id="bgm" loop preload="none"><source src="assets/chithi-music.mp3" type="audio/mpeg"></audio>
+
+<main>
+
+<!-- ===================== ACT I — HERO ===================== -->
+<section class="act hero" id="act1" data-title="The Bloom">
+  <div class="act-num">Chapter I</div>
+  <div class="act-inner">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:1.4rem;">A Birthday Story For</div>
+    <div class="rose-stage" id="heroRose"></div>
+    <h1>Happy Birthday, Rose.</h1>
+    <div class="typed-line tamil" id="typedLine"><span id="typedText"></span><span class="cursor">&nbsp;</span></div>
+
+    <div class="today-badge" id="todayBadge">🎉 Today Is The Day 🎉</div>
+    <div class="lede" style="margin:0 auto 1rem;text-align:center;">A whole day, just for celebrating you — though honestly, every day with you feels like a celebration.</div>
+
+    <div class="cta-row">
+      <a href="#act2" class="btn solid">Begin Her Story ↓</a>
+      <button class="btn" id="heroFireworks">🎆 Light Up The Sky</button>
+    </div>
+  </div>
+
+  <div id="balloonLayer" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== ACT II — ABOUT ===================== -->
+<section class="act about" id="act2" data-title="Who She Is">
+  <div class="act-num">Chapter II</div>
+  <div class="act-inner about-grid">
+    <div>
+      <div class="eyebrow">Who She Is</div>
+      <h2 class="chapter-title"><span class="tamil-line">என் இரண்டாவது அம்மா</span>My Chithi, My Second Mother</h2>
+      <p class="lede">Rose Chithi has never just been "mother's sister" — she has been a second pair of hands holding up our whole family. The one who shows up with extra food, extra advice, and extra love no one asked for but everyone needed. She turned ordinary Sundays into something to look forward to, and she's never once let a birthday, a bad day, or a small win go unnoticed.</p>
+      <div class="family-icons" id="familyIcons"></div>
+    </div>
+    <div class="glass quote-carousel" id="quoteCarousel">
+      <!-- quote cards injected by JS -->
+      <div class="carousel-dots" id="carouselDots" style="position:absolute;bottom:1.2rem;left:2.2rem;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT III — MEMORY TIMELINE ===================== -->
+<section class="act" id="act3" data-title="The Memory Trail">
+  <div class="act-num">Chapter III</div>
+  <div class="act-inner">
+    <div class="eyebrow">The Memory Trail</div>
+    <h2 class="chapter-title"><span class="tamil-line">நினைவுகளின் பாதை</span>Every Chapter, With You In It</h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT IV — GALLERY ===================== -->
+<section class="act" id="act4" data-title="The Gallery">
+  <div class="act-num">Chapter IV</div>
+  <div class="act-inner">
+    <div class="eyebrow">The Gallery</div>
+    <h2 class="chapter-title"><span class="tamil-line">அழகான நினைவுகள்</span>A Frame For Every Memory</h2>
+    <p class="lede" style="margin-bottom:2rem;">Drop in your own photos of Chithi — childhood pictures, family functions, silly selfies, all of it. Each frame below is ready and waiting.</p>
+    <div class="gallery-stage"><div class="gallery-track" id="galleryTrack"></div></div>
+    <div class="gallery-nav">
+      <button id="galPrev" aria-label="Previous photo">‹</button>
+      <button id="galPlay" aria-label="Play slideshow">▶</button>
+      <button id="galNext" aria-label="Next photo">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT V — QUOTES GARDEN ===================== -->
+<section class="act" id="act5" data-title="Little Love Notes">
+  <div class="act-num">Chapter V</div>
+  <div class="act-inner">
+    <div class="eyebrow">Little Love Notes</div>
+    <h2 class="chapter-title"><span class="tamil-line">அன்பின் வரிகள்</span>22 Things We've Never Said Loud Enough</h2>
+    <p class="lede" style="margin-bottom:2rem;">Tap a petal to let it bloom a little bigger.</p>
+    <div class="quotes-garden" id="quotesGarden"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT VI — REASONS ===================== -->
+<section class="act" id="act6" data-title="Reasons We Love You">
+  <div class="act-num">Chapter VI</div>
+  <div class="act-inner">
+    <div class="eyebrow">Reasons We Love You</div>
+    <h2 class="chapter-title"><span class="tamil-line">காரணங்கள் ஏராளம்</span>16 Reasons (Of Many More)</h2>
+    <p class="lede" style="margin-bottom:2rem;">Flip each card — there's a little more love hiding on the back.</p>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT VII — SURPRISE ROOM ===================== -->
+<section class="act" id="act7" data-title="The Surprise Room">
+  <div class="act-num">Chapter VII</div>
+  <div class="act-inner">
+    <div class="eyebrow">The Surprise Room</div>
+    <h2 class="chapter-title"><span class="tamil-line">ஆச்சரியங்கள் காத்திருக்கின்றன</span>Press Anything. See What Happens.</h2>
+    <div class="surprise-grid" id="surpriseGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT VIII — CAKE ===================== -->
+<section class="act" id="act8" data-title="Make A Wish">
+  <div class="act-num">Chapter VIII</div>
+  <div class="act-inner cake-wrap">
+    <div class="eyebrow">Make A Wish</div>
+    <h2 class="chapter-title" style="text-align:center;"><span class="tamil-line">ஒரு வாழ்த்து, ஒரு கேக்</span>Blow The Candles, Cut The Cake</h2>
+    <div class="cake3d" id="cake3d">
+      <div class="cake-tier t1"></div>
+      <div class="cake-tier t2"></div>
+      <div class="cake-tier t3"></div>
+      <div class="cake-slice"></div>
+      <div class="candle" style="left:30%;"><div class="flame"></div></div>
+      <div class="candle" style="left:43%;"><div class="flame"></div></div>
+      <div class="candle" style="left:56%;"><div class="flame"></div></div>
+      <div class="candle" style="left:69%;"><div class="flame"></div></div>
+      <div class="candle" style="left:50%;"><div class="flame"></div></div>
+    </div>
+    <div class="wish-row">
+      <input type="text" id="wishInput" placeholder="Type a wish for Chithi..." maxlength="60">
+      <button class="btn solid" id="blowBtn">💨 Blow & Cut</button>
+    </div>
+    <div class="wish-msg" id="wishMsg"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT IX — ROSE GARDEN ===================== -->
+<section class="act garden" id="act9" data-title="The Rose Garden">
+  <div class="act-num">Chapter IX</div>
+  <div class="act-inner">
+    <div class="eyebrow">The Rose Garden</div>
+    <h2 class="chapter-title"><span class="tamil-line">ரோஜா தோட்டம்</span>20 Roses, 20 Quotes</h2>
+    <p class="lede" style="margin-bottom:1rem;">Click any rose to watch it speak.</p>
+    <div class="garden-bed" id="gardenBed"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT X — FAMILY LOVE WALL ===================== -->
+<section class="act" id="act10" data-title="The Family Wall">
+  <div class="act-num">Chapter X</div>
+  <div class="act-inner">
+    <div class="eyebrow">The Family Wall</div>
+    <h2 class="chapter-title"><span class="tamil-line">குடும்ப அன்பு சுவர்</span>Notes From Everyone Who Loves You</h2>
+    <div class="wall" id="familyWall"></div>
+  </div>
+</section>
+
+<!-- ===================== ACT XI — BIRTHDAY LETTER ===================== -->
+<section class="act" id="act11" data-title="The Letter">
+  <div class="act-num">Chapter XI</div>
+  <div class="act-inner letter" id="letterBody">
+    <div class="eyebrow" style="margin-bottom:1.4rem;">An Open Letter</div>
+  </div>
+</section>
+
+<!-- ===================== ACT XII — GRAND FINALE ===================== -->
+<section class="act finale" id="act12" data-title="Forever">
+  <div class="act-num">Chapter XII</div>
+  <div class="act-inner">
+    <div class="eyebrow" style="justify-content:center;">The Final Chapter</div>
+    <h2>🌹 Happy Birthday, Rose Chithi 🌹</h2>
+    <div class="lines" id="finaleLines"></div>
+    <button class="love-btn" id="loveBtn">💖 Love You Forever, Chithi 💖</button>
+    <div><button class="replay" id="replayBtn">↻ Replay The Story</button></div>
+    <div class="credit">❤️ Made with endless love, for the most loving Chithi — Rose ❤️</div>
+  </div>
+</section>
+
+</main>
+<script>
+/* ============================================================
+   ROSE CHITHI — A BIRTHDAY STORY
+   ------------------------------------------------------------
+   CUSTOMIZE ME: everything you're likely to want to change
+   lives in CONFIG below. Swap dates, text, and placeholder
+   counts here — no need to touch markup or styles.
+   ============================================================ */
+const CONFIG = {
+  aboutQuotes: [
+    ["அம்மாவிற்கு அடுத்த அம்மா என் சித்தி.", "Quote 01"],
+    ["என் வாழ்க்கையின் இரண்டாவது தாய்.", "Quote 02"],
+    ["அன்பின் உருவம் என் சித்தி.", "Quote 03"],
+    ["உலகிலேயே சிறந்த சித்தி.", "Quote 04"],
+    ["என் சிறு வயதின் தேவதை.", "Quote 05"],
+    ["சிரிப்பால் வீட்டையே ஒளிர வைப்பவர்.", "Quote 06"],
+    ["அம்மாவைப் போலவே அன்பு கொடுப்பவர்.", "Quote 07"],
+    ["என் வாழ்வின் இனிய ஆசீர்வாதம்.", "Quote 08"],
+  ],
+
+  gardenQuotes: [
+    "அம்மாவின் அன்பு பிறவியால், சித்தியின் அன்பு மனதால்.",
+    "சித்தி என்றால் முடிவில்லா அன்பு.",
+    "என் இதயத்தில் என்றென்றும் வாழ்பவர்.",
+    "அன்பு என்ற சொல்லுக்கு அர்த்தம் என் சித்தி.",
+    "வாழ்க்கையில் கிடைத்த அரிய பொக்கிஷம்.",
+    "சித்தி இல்லாத வீடு வெறுமை.",
+    "அவளுடைய கைகள் எப்போதும் என்னை காக்கும்.",
+    "ஒரு புன்னகையில் உலகையே மறக்கடிப்பவள்.",
+    "என் பிரச்சனைகளை பாதி எடுத்துக்கொள்பவள்.",
+    "என் குடும்பத்தின் ரோஜா மலர்.",
+    "அவள் இருந்தால் பண்டிகை இன்னும் பிரகாசமாகும்.",
+    "அவளின் கண்களில் எப்போதும் ஆதரவு தெரியும்.",
+    "என் சந்தோஷத்தின் ஒரு பகுதி அவள்.",
+    "காலம் மாறும், ஆனால் சித்தியின் அன்பு மாறாது.",
+    "சித்தியின் கைச்சமையல் — அன்பின் சுவை.",
+    "அவள் குரல் கேட்டாலே மனது அமைதியாகும்.",
+    "துன்பத்திலும் துணையாக நிற்பவள்.",
+    "வீட்டின் ஒளி, குடும்பத்தின் வேர்.",
+    "அவளின் ஆசீர்வாதம் என் கவசம்.",
+    "சித்தி — ஒரு வார்த்தை, ஆயிரம் அன்பு.",
+  ],
+
+  reasons: [
+    ["🌸","She loves like amma, laughs like your best friend.","அம்மா மாதிரி அன்பு, தோழி மாதிரி சிரிப்பு."],
+    ["🤗","She always has room for one more hug.","எப்போதும் ஒரு கட்டிப்பிடிப்புக்கு இடம் இருக்கும்."],
+    ["🍲","Her kitchen smells like every good childhood memory.","அவள் சமையலறை — இனிய நினைவுகளின் வாசனை."],
+    ["📞","She picks up the phone even at midnight.","நடுராத்திரியிலும் போனை எடுப்பவள்."],
+    ["💸","She sneaks money into your hand \"for snacks\" — every time.","\"பலகாரத்துக்கு\" என்று எப்போதும் கையில் வைப்பவள்."],
+    ["😂","She laughs at her own jokes before you even get them.","தன் கதையையே முதலில் ரசிப்பவள்."],
+    ["🙏","She prays for everyone except herself.","தனக்கு தவிர அனைவருக்கும் வேண்டுபவள்."],
+    ["🎉","No family function feels complete without her loud joy.","அவள் இல்லாமல் எந்த விழாவும் முடிவதே இல்லை."],
+    ["🧵","She remembers exactly what everyone likes, unasked.","யார் என்ன விரும்புவார் என்று மறக்காதவள்."],
+    ["💪","She carries everyone's worries, quietly, without thanks.","அனைவர் கவலையையும் மெதுவாக சுமப்பவள்."],
+    ["🌙","She checks in just to ask \"சாப்பிட்டாச்சா?\"","\"சாப்பிட்டாச்சா\" என்று கேட்காத நாளே இல்லை."],
+    ["🎁","Her gifts say \"I was thinking of you all year.\"","ஒரு வருடம் முழுக்க நினைத்த அன்பு பரிசு."],
+    ["🧠","She remembers your childhood stories better than you do.","உன் சின்ன வயது கதைகளை உன்னை விட நினைவில் வைத்திருப்பவள்."],
+    ["🕯️","She lights up every gloomy day just by walking in.","அவள் வந்தாலே இருட்டான நாளும் வெளிச்சமாகும்."],
+    ["💞","She loves you exactly as you are — no conditions.","நிபந்தனைகள் இல்லாத, மாறாத அன்பு."],
+    ["🌹","She is, simply, our family's favorite kind of magic.","எங்கள் குடும்பத்தின் மிக அழகான மந்திரம்."],
+  ],
+
+  timeline: [
+    ["தளிர் பருவம்","Childhood","The years she carried you on her hip and somehow had a snack ready before you even asked.","Add a childhood photo"],
+    ["பள்ளி நாட்கள்","School Days","She showed up to every concert, every sports day, clapping the loudest from the back row.","Add a school-days photo"],
+    ["குடும்ப விழாக்கள்","Family Functions","No wedding, no pongal, no get-together has ever felt complete without her in the kitchen, bossing everyone around with love.","Add a function photo"],
+    ["சிரிப்பு நிமிடங்கள்","Moments Of Laughter","The jokes only the family understands. The stories she tells the exact same way every single time, and you still laugh.","Add a funny photo"],
+    ["இன்றைய நாட்கள்","Today","Older, wiser, still the first person you call with good news — and bad news too.","Add a recent photo"],
+    ["வரும் நாட்கள்","The Road Ahead","More birthdays, more Sundays, more of her laugh filling up every room she walks into.","Add a future-wish photo"],
+  ],
+
+  familyWall: [
+    ["Amma","You've been my sister, my support, and basically my co-parent. I love you endlessly."],
+    ["Appa","Our home is louder and warmer whenever you're around. Happy birthday."],
+    ["Your Niece","Chithi, you're basically a second mom to me too — thank you for everything."],
+    ["Your Nephew","Best aunty in the whole world, easily. No competition."],
+    ["The Grandkids","We love your stories, your hugs, and your secret stash of sweets!"],
+    ["Your Brother","Proud of the woman you've become. Happy birthday, sister."],
+    ["The Whole Family","One more year of you means one more year of us being luckier than we deserve."],
+    ["Me","Happiest birthday to the woman who never let me feel like I had only one mother."],
+  ],
+
+  letter: [
+    "My Dearest Chithi,",
+    "அம்மாவைப் போலவே உள்ளம் கொடுத்தவள் நீ. From the time I could barely walk, your hands were always there — steadying me, guiding me, loving me exactly the way amma does.",
+    "இன்று உங்கள் பிறந்தநாளில், நான் சொல்ல வேண்டியது ஒன்றே ஒன்று: நீங்கள் இல்லாத எங்கள் குடும்பத்தை நினைத்துப் பார்க்கவே முடியாது. Every festival felt brighter because you were in the kitchen, laughing too loudly at your own jokes. Every hard year felt lighter because you quietly carried half of every worry without ever being asked.",
+    "நீங்கள் சிரிக்கும்போது, வீடே சிரிக்கும். When you cry — even if you try to hide it — we all feel it in our chests. That's what it means to be loved by you: fully, loudly, and without condition.",
+    "So today, dear Chithi, இந்த பூமியில் உங்களைப் போல ஒருவர் பிறந்ததற்கு நான் நன்றி சொல்கிறேன். May this year hand back to you the same gentleness you've given all of us — a hundred times over.",
+  ],
+  letterSign: "என்றும் உங்கள் அன்பில், — [Your Name]",
+
+  finaleLines: [
+    "நீங்கள் எங்கள் குடும்பத்தின் ரோஜா.",
+    "என்றும் மகிழ்ச்சியாக இருங்கள்.",
+    "நாங்கள் அனைவரும் உங்களை மிகவும் நேசிக்கிறோம்.",
+    "இனிய பிறந்தநாள் நல்வாழ்த்துக்கள்.",
+  ],
+
+  galleryCount: 8,
+  gardenRoseCount: 20,
+};
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+const $ = (sel,root=document)=>root.querySelector(sel);
+const $$ = (sel,root=document)=>[...root.querySelectorAll(sel)];
+const rand = (a,b)=>a+Math.random()*(b-a);
+const pick = arr=>arr[Math.floor(Math.random()*arr.length)];
+
+let MOTION_FULL = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function toast(msg, ms=2600){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('show'), ms);
+}
+
+function openModal(html){
+  const root = $('#modal-root');
+  root.innerHTML = `<div class="modal-card glass">
+      <button class="close" aria-label="Close">✕</button>
+      ${html}
+    </div>`;
+  root.classList.add('open');
+  root.querySelector('.close').addEventListener('click', closeModal);
+}
+function closeModal(){ $('#modal-root').classList.remove('open'); $('#modal-root').innerHTML=''; }
+$('#modal-root').addEventListener('click', e=>{ if(e.target.id==='modal-root') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* Builds a CSS 3D rose into a container element.
+   petalCount controls fullness; used for intro / hero / garden roses. */
+function buildRose(container, petalCount=8, scale=1){
+  container.innerHTML = '';
+  container.classList.add('rose3d');
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const ang = (360/petalCount)*i;
+    const layer = i % 3;
+    const s = (0.55 + layer*0.22) * scale;
+    p.style.transform = `translate(-50%,-100%) rotate(${ang}deg) scale(${s})`;
+    p.style.zIndex = 10-layer;
+    p.style.animation = `bloomIn .9s cubic-bezier(.2,.8,.2,1) ${i*0.05}s backwards`;
+    container.appendChild(p);
+  }
+  const core = document.createElement('div');
+  core.className = 'core';
+  container.appendChild(core);
+}
+const styleSheet = document.createElement('style');
+styleSheet.textContent = `@keyframes bloomIn{from{opacity:0;transform:translate(-50%,-100%) scale(0) rotate(0deg);}}`;
+document.head.appendChild(styleSheet);
+
+/* Theme + motion toggles */
+function setTheme(mode){
+  document.documentElement.dataset.theme = mode;
+  $('#themeIcon').textContent = mode==='night' ? '🌙' : '☀️';
+  $('#themeLabel').textContent = mode==='night' ? 'Night mode' : 'Day mode';
+}
+$('#themeToggle').addEventListener('click', ()=>{
+  setTheme(document.documentElement.dataset.theme==='night' ? 'day' : 'night');
+});
+function setMotion(mode){
+  MOTION_FULL = mode==='full';
+  document.documentElement.dataset.motion = mode;
+  $('#motionIcon').textContent = MOTION_FULL ? '✨' : '🌙';
+  $('#motionLabel').textContent = MOTION_FULL ? 'Full effects' : 'Calm mode';
+}
+$('#motionToggle').addEventListener('click', ()=>{
+  setMotion(MOTION_FULL ? 'calm' : 'full');
+  toast(MOTION_FULL ? 'Full cinematic effects on' : 'Calm mode — gentler animations');
+});
+if(!MOTION_FULL) setMotion('calm');
+
+/* ============================================================
+   PARTICLE ENGINE
+   bg-canvas: ambient petals + twinkling stars (continuous)
+   fx-canvas: bursts — confetti, fireworks, hearts, balloons
+   ============================================================ */
+const bgCanvas = $('#bg-canvas'), bgCtx = bgCanvas.getContext('2d');
+const fxCanvas = $('#fx-canvas'), fxCtx = fxCanvas.getContext('2d');
+function resizeCanvases(){
+  [bgCanvas,fxCanvas].forEach(c=>{ c.width = innerWidth*devicePixelRatio; c.height = innerHeight*devicePixelRatio; });
+  bgCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  fxCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resizeCanvases();
+addEventListener('resize', resizeCanvases);
+
+const PETAL_COLORS = ['#c9436b','#e8678c','#f6d3de','#d9a75c'];
+
+let ambientPetals = [];
+function seedAmbientPetals(){
+  const count = MOTION_FULL ? 26 : 10;
+  ambientPetals = Array.from({length:count}, ()=>spawnPetal(true));
+}
+function spawnPetal(randomY=false){
+  return {
+    x: rand(0, innerWidth), y: randomY ? rand(-innerHeight, innerHeight) : -20,
+    r: rand(5,11), vy: rand(.4,1.1), vx: rand(-.4,.4),
+    rot: rand(0,360), vr: rand(-1,1), color: pick(PETAL_COLORS), sway: rand(0,Math.PI*2)
+  };
+}
+function drawPetal(ctx,p){
+  ctx.save();
+  ctx.translate(p.x,p.y);
+  ctx.rotate(p.rot*Math.PI/180);
+  ctx.fillStyle = p.color;
+  ctx.beginPath();
+  ctx.ellipse(0,0,p.r,p.r*0.7,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+let stars = [];
+function seedStars(){
+  stars = Array.from({length: MOTION_FULL?70:30}, ()=>({
+    x:rand(0,innerWidth), y:rand(0,innerHeight*0.7), r:rand(.6,1.8), phase:rand(0,Math.PI*2)
+  }));
+}
+
+function ambientLoop(t){
+  bgCtx.clearRect(0,0,innerWidth,innerHeight);
+  const night = document.documentElement.dataset.theme==='night';
+  if(night){
+    stars.forEach(s=>{
+      const a = 0.35 + 0.5*Math.abs(Math.sin(t/900 + s.phase));
+      bgCtx.fillStyle = `rgba(240,200,132,${a})`;
+      bgCtx.beginPath(); bgCtx.arc(s.x,s.y,s.r,0,Math.PI*2); bgCtx.fill();
+    });
+  }
+  ambientPetals.forEach(p=>{
+    p.y += p.vy; p.x += p.vx + Math.sin(t/1200+p.sway)*0.3; p.rot += p.vr;
+    if(p.y > innerHeight+20){ Object.assign(p, spawnPetal()); }
+    drawPetal(bgCtx,p);
+  });
+  requestAnimationFrame(ambientLoop);
+}
+
+/* ---- Burst particle system on fx-canvas ---- */
+let bursts = [];
+function spawnConfetti(x=innerWidth/2,y=innerHeight*0.3, n=70){
+  for(let i=0;i<n;i++){
+    bursts.push({type:'rect', x,y, vx:rand(-6,6), vy:rand(-9,-2), g:0.18,
+      rot:rand(0,360), vr:rand(-8,8), w:rand(5,9), h:rand(8,14),
+      color: pick(['#d9a75c','#c9436b','#f6d3de','#7c1f3d','#fff']), life:rand(70,110)});
+  }
+}
+function spawnHearts(x=innerWidth/2,y=innerHeight*0.7, n=18){
+  for(let i=0;i<n;i++){
+    bursts.push({type:'heart', x:x+rand(-60,60), y:y+rand(-10,10), vx:rand(-.4,.4), vy:rand(-1.6,-.7),
+      size:rand(14,26), color: pick(['#c9436b','#e8678c','#d9a75c']), life:rand(100,160), t:0});
+  }
+}
+function spawnBalloonsFX(n=10){
+  for(let i=0;i<n;i++){
+    bursts.push({type:'balloon', x:rand(40,innerWidth-40), y:innerHeight+rand(0,200), vx:rand(-.3,.3), vy:rand(-1.6,-.9),
+      size:rand(26,40), color: pick(['#c9436b','#d9a75c','#e8678c','#f6d3de']), life:260, t:0});
+  }
+}
+function spawnFirework(x,y){
+  const n = MOTION_FULL ? 46 : 22;
+  const color = pick(['#d9a75c','#c9436b','#f6d3de','#fff5e0']);
+  for(let i=0;i<n;i++){
+    const ang = (Math.PI*2/n)*i;
+    const speed = rand(2.4,5.2);
+    bursts.push({type:'spark', x,y, vx:Math.cos(ang)*speed, vy:Math.sin(ang)*speed, g:0.05,
+      color, life:rand(50,80), w:2});
+  }
+}
+function fireworksShow(count=5){
+  let i=0;
+  const id = setInterval(()=>{
+    spawnFirework(rand(innerWidth*0.2,innerWidth*0.8), rand(innerHeight*0.15,innerHeight*0.55));
+    i++; if(i>=count) clearInterval(id);
+  }, 420);
+}
+function burstLoop(){
+  fxCtx.clearRect(0,0,innerWidth,innerHeight);
+  bursts.forEach(b=>{
+    b.t = (b.t||0)+1;
+    b.x += b.vx; b.y += b.vy; if(b.g) b.vy += b.g;
+    b.life--;
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.max(0, Math.min(1, b.life/40));
+    if(b.type==='rect'){
+      b.rot += b.vr;
+      fxCtx.translate(b.x,b.y); fxCtx.rotate(b.rot*Math.PI/180);
+      fxCtx.fillStyle = b.color; fxCtx.fillRect(-b.w/2,-b.h/2,b.w,b.h);
+    } else if(b.type==='spark'){
+      fxCtx.fillStyle = b.color;
+      fxCtx.beginPath(); fxCtx.arc(b.x,b.y,b.w,0,Math.PI*2); fxCtx.fill();
+    } else if(b.type==='heart'){
+      drawHeart(fxCtx,b.x,b.y + Math.sin(b.t/10)*2,b.size,b.color);
+    } else if(b.type==='balloon'){
+      drawBalloon(fxCtx,b.x + Math.sin(b.t/30)*6,b.y,b.size,b.color);
+    }
+    fxCtx.restore();
+  });
+  bursts = bursts.filter(b=>b.life>0 && b.y < innerHeight+80 && b.y > -200);
+  requestAnimationFrame(burstLoop);
+}
+function drawHeart(ctx,x,y,size,color){
+  ctx.save(); ctx.translate(x,y); ctx.scale(size/20,size/20); ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(0,4);
+  ctx.bezierCurveTo(0,-2,-10,-2,-10,5);
+  ctx.bezierCurveTo(-10,12,0,16,0,20);
+  ctx.bezierCurveTo(0,16,10,12,10,5);
+  ctx.bezierCurveTo(10,-2,0,-2,0,4);
+  ctx.fill(); ctx.restore();
+}
+function drawBalloon(ctx,x,y,size,color){
+  ctx.save(); ctx.translate(x,y); ctx.fillStyle=color;
+  ctx.beginPath(); ctx.ellipse(0,0,size*0.5,size*0.62,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.beginPath();
+  ctx.moveTo(0,size*0.6); ctx.lineTo(0,size*0.6+60); ctx.stroke();
+  ctx.restore();
+}
+
+/* ============================================================
+   INTRO CINEMATIC SEQUENCE
+   ============================================================ */
+function runIntro(){
+  buildRose($('#introRose'), 10, 1);
+  const introRose = $('#introRose');
+  introRose.style.opacity = 0;
+  gsap.to(introRose, {opacity:1, scale:1.1, duration:1.4, ease:'power2.out', delay:.3});
+  gsap.to('#introTitle', {opacity:1, y:-4, duration:1, delay:1.5});
+  gsap.to('#introSub', {opacity:1, duration:1, delay:2.4});
+  const finish = ()=>{
+    $('#intro').classList.add('hide');
+    document.body.style.overflow = '';
+    if(MOTION_FULL) fireworksShow(2);
+  };
+  document.body.style.overflow = 'hidden';
+  const introTimer = setTimeout(finish, 5200);
+  $('#skipIntro').addEventListener('click', ()=>{ clearTimeout(introTimer); finish(); });
+}
+
+/* ============================================================
+   TYPED TAGLINE (Hero)
+   ============================================================ */
+function typeLoop(el, lines, i=0, j=0){
+  if(j <= lines[i].length){
+    el.textContent = lines[i].slice(0,j);
+    setTimeout(()=>typeLoop(el,lines,i,j+1), 65);
+  } else {
+    setTimeout(()=>eraseLoop(el,lines,i), 1800);
+  }
+}
+function eraseLoop(el, lines, i, j){
+  j = j===undefined ? lines[i].length : j;
+  if(j >= 0){
+    el.textContent = lines[i].slice(0,j);
+    setTimeout(()=>eraseLoop(el,lines,i,j-1), 30);
+  } else {
+    setTimeout(()=>typeLoop(el,lines,(i+1)%lines.length,0), 300);
+  }
+}
+
+/* ============================================================
+   CHAPTER SPINE NAV + SCROLL SPY
+   ============================================================ */
+function buildSpine(){
+  const acts = $$('section.act');
+  const nav = $('#spine');
+  acts.forEach((sec,i)=>{
+    const b = document.createElement('button');
+    b.innerHTML = `<span class="bud"></span><span>${i+1}</span>`;
+    b.title = sec.dataset.title || `Chapter ${i+1}`;
+    b.addEventListener('click', ()=>sec.scrollIntoView({behavior:'smooth'}));
+    nav.appendChild(b);
+  });
+  const buttons = $$('#spine button');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const idx = acts.indexOf(en.target);
+        buttons.forEach(b=>b.classList.remove('active'));
+        buttons[idx]?.classList.add('active');
+      }
+    });
+  }, {threshold:0.5});
+  acts.forEach(a=>io.observe(a));
+}
+
+/* ============================================================
+   TINY WEB-AUDIO JINGLE (no external file needed)
+   ============================================================ */
+let actx;
+function playJingle(notes){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    let t = actx.currentTime;
+    notes.forEach(([freq,dur])=>{
+      const osc = actx.createOscillator(); const gain = actx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      osc.connect(gain); gain.connect(actx.destination);
+      gain.gain.setValueAtTime(0.0001,t);
+      gain.gain.exponentialRampToValueAtTime(0.18, t+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t+dur-0.04);
+      osc.start(t); osc.stop(t+dur);
+      t += dur;
+    });
+  }catch(e){ /* audio unsupported — fail silently */ }
+}
+const BIRTHDAY_JINGLE = [[523.25,.22],[587.33,.22],[523.25,.22],[659.25,.22],[783.99,.4],[698.46,.4],[659.25,.22],[587.33,.22],[523.25,.5]];
+
+/* ============================================================
+   ACT II — ABOUT: quote carousel + floating family icons
+   ============================================================ */
+let carouselIdx = 0, carouselTimer;
+function buildCarousel(){
+  const box = $('#quoteCarousel');
+  CONFIG.aboutQuotes.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'quote-card' + (i===0?' active':'');
+    card.innerHTML = `<p class="tamil">${q[0]}</p><span>${q[1]}</span>`;
+    box.insertBefore(card, $('#carouselDots'));
+  });
+  const dots = $('#carouselDots');
+  CONFIG.aboutQuotes.forEach((_,i)=>{
+    const d = document.createElement('button');
+    if(i===0) d.classList.add('active');
+    d.addEventListener('click', ()=>showCarousel(i));
+    dots.appendChild(d);
+  });
+  carouselTimer = setInterval(()=>showCarousel((carouselIdx+1)%CONFIG.aboutQuotes.length), 4200);
+}
+function showCarousel(i){
+  carouselIdx = i;
+  $$('.quote-card', $('#quoteCarousel')).forEach((c,idx)=>c.classList.toggle('active', idx===i));
+  $$('#carouselDots button').forEach((d,idx)=>d.classList.toggle('active', idx===i));
+}
+function buildFamilyIcons(){
+  const icons = ['🌹','💐','👵🏽','👨‍👩‍👧‍👦','🍛','🪔','🎊'];
+  const box = $('#familyIcons');
+  icons.forEach((ic,i)=>{
+    const s = document.createElement('span');
+    s.textContent = ic;
+    s.style.left = rand(0,90)+'%';
+    s.style.top = rand(0,90)+'%';
+    s.style.animation = `floatIcon ${rand(6,10)}s ease-in-out ${rand(0,3)}s infinite`;
+    box.appendChild(s);
+  });
+}
+const styleSheet2 = document.createElement('style');
+styleSheet2.textContent = `@keyframes floatIcon{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(6deg);}}`;
+document.head.appendChild(styleSheet2);
+
+/* ============================================================
+   ACT III — TIMELINE
+   ============================================================ */
+function buildTimeline(){
+  const box = $('#timeline');
+  CONFIG.timeline.forEach(([ta,en,desc,photoLabel])=>{
+    const item = document.createElement('div');
+    item.className = 'tl-item';
+    item.innerHTML = `<span class="tl-tamil">${ta}</span>
+      <h3>${en}</h3><p>${desc}</p>
+      <div class="tl-photo">📷 ${photoLabel}</div>`;
+    box.appendChild(item);
+  });
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+  }, {threshold:.3});
+  $$('.tl-item').forEach(el=>io.observe(el));
+}
+
+/* ============================================================
+   ACT IV — GALLERY (CSS 3D coverflow)
+   ============================================================ */
+let galIdx = 0, galAutoplay = null;
+function buildGallery(){
+  const track = $('#galleryTrack');
+  for(let i=0;i<CONFIG.galleryCount;i++){
+    const fig = document.createElement('figure');
+    fig.className = 'polaroid';
+    fig.innerHTML = `<div class="frame">📷<br>Add photo ${i+1}</div><figcaption>Memory #${i+1}</figcaption>`;
+    fig.addEventListener('click', ()=>{
+      openModal(`<h3>Memory #${i+1}</h3><p>Replace this frame with a real photo of Chithi — just point the <code>.frame</code> background or swap in an &lt;img&gt; tag in the gallery loop.</p>`);
+    });
+    track.appendChild(fig);
+  }
+  layoutGallery();
+}
+function layoutGallery(){
+  const cards = $$('.polaroid', $('#galleryTrack'));
+  cards.forEach((c,i)=>{
+    let offset = i - galIdx;
+    const n = cards.length;
+    if(offset > n/2) offset -= n;
+    if(offset < -n/2) offset += n;
+    const abs = Math.abs(offset);
+    c.style.transform = `translateX(${offset*120}px) rotateY(${offset*-28}deg) scale(${1-abs*0.14})`;
+    c.style.zIndex = 10-abs;
+    c.style.opacity = abs>2 ? 0 : 1-abs*0.15;
+    c.style.filter = offset===0 ? 'none' : 'brightness(.8)';
+  });
+}
+function galNav(dir){ galIdx = (galIdx + dir + CONFIG.galleryCount) % CONFIG.galleryCount; layoutGallery(); }
+
+/* ============================================================
+   ACT V — QUOTES GARDEN
+   ============================================================ */
+function buildQuotesGarden(){
+  const box = $('#quotesGarden');
+  CONFIG.gardenQuotes.forEach(q=>{
+    const card = document.createElement('div');
+    card.className = 'petal-card';
+    card.innerHTML = `<p class="tamil">${q}</p>`;
+    card.addEventListener('click', ()=>{
+      card.style.transform = 'scale(1.06)';
+      setTimeout(()=>card.style.transform='', 350);
+      spawnHearts(card.getBoundingClientRect().left+60, card.getBoundingClientRect().top+30, 6);
+    });
+    box.appendChild(card);
+  });
+}
+
+/* ============================================================
+   ACT VI — REASONS FLIP CARDS
+   ============================================================ */
+function buildReasons(){
+  const box = $('#reasonsGrid');
+  CONFIG.reasons.forEach(([emoji,en,ta])=>{
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.innerHTML = `<div class="flip-inner">
+        <div class="flip-face flip-front"><div class="emoji">${emoji}</div><p>${en}</p></div>
+        <div class="flip-face flip-back"><p class="tamil">${ta}</p></div>
+      </div>`;
+    card.addEventListener('click', ()=>card.classList.toggle('flipped'));
+    box.appendChild(card);
+  });
+}
+
+/* ============================================================
+   ACT VII — SURPRISE ROOM
+   ============================================================ */
+const LOVE_MESSAGES = [
+  "உலகத்தில் நீ இல்லாவிட்டால், எங்கள் சிரிப்பு பாதியாகிவிடும்.",
+  "Some people get one mother. We got lucky enough to get two.",
+  "உன் அன்பு எங்களை வளர்த்தது — அது மட்டும் உண்மை.",
+  "You don't just visit our home — you complete it.",
+  "சித்தி, நீ எங்கள் குடும்பத்தின் இதயம்.",
+];
+const SECRET_LETTER = "Chithi, there's a reason every one of us calls you first with good news — your happiness for us has always felt bigger than our own. Don't ever change.";
+const TAMIL_POEM = `ரோஜா போல மென்மை,<br>வெண்ணிலா போல குளிர்ச்சி,<br>சித்தியின் அன்பு இரண்டையும் தாண்டி,<br>எங்கள் வாழ்வில் என்றும் வசந்தம்.`;
+
+const SURPRISES = [
+  {ic:'🌹', lbl:'Open Gift', action: ()=>{ spawnConfetti(); openModal(`<h3>🎁 A Little Gift</h3><p>This page, every quote, every animation here — it's all the gift. Made just for you, Chithi. 🌸</p>`); }},
+  {ic:'💌', lbl:'Secret Letter', action: ()=>openModal(`<h3>💌 A Secret, Just For You</h3><p>${SECRET_LETTER}</p>`)},
+  {ic:'💖', lbl:'Love Message', action: ()=>{ openModal(`<h3>💖 A Love Message</h3><p class="tamil" style="font-size:1.15rem;">${pick(LOVE_MESSAGES)}</p><p style="font-size:.75rem;opacity:.6;">Tap the button again for another one.</p>`); }},
+  {ic:'📜', lbl:'Tamil Poem', action: ()=>openModal(`<h3>📜 A Little Poem</h3><p class="tamil" style="font-size:1.2rem;line-height:1.9;">${TAMIL_POEM}</p>`)},
+  {ic:'🎈', lbl:'Release Balloons', action: ()=>{ spawnBalloonsFX(12); toast('Balloons away! 🎈'); }},
+  {ic:'🎆', lbl:'Fireworks', action: ()=>fireworksShow(4)},
+  {ic:'🌸', lbl:'Flower Rain', action: ()=>{ for(let i=0;i<20;i++) ambientPetals.push(spawnPetal()); toast('A little extra rose rain 🌸'); }},
+  {ic:'💞', lbl:'Heart Rain', action: ()=>spawnHearts(innerWidth/2, innerHeight*0.6, 24)},
+  {ic:'🎵', lbl:'Play Music', action: ()=>toggleMusic()},
+  {ic:'🎤', lbl:'Birthday Tune', action: ()=>{ playJingle(BIRTHDAY_JINGLE); toast('🎵 A little tune for Chithi'); }},
+];
+function buildSurpriseRoom(){
+  const box = $('#surpriseGrid');
+  SURPRISES.forEach(s=>{
+    const b = document.createElement('button');
+    b.className = 'surprise-btn';
+    b.innerHTML = `<span class="ic">${s.ic}</span><span class="lbl">${s.lbl}</span>`;
+    b.addEventListener('click', s.action);
+    box.appendChild(b);
+  });
+}
+
+/* Music toggle (graceful fallback if no file present) */
+function toggleMusic(){
+  const bgm = $('#bgm');
+  if(bgm.paused){
+    bgm.play().then(()=>{
+      $('#musicIcon').textContent = '🔇';
+      toast('🎵 Music on');
+    }).catch(()=>{
+      toast('Add a file at assets/chithi-music.mp3 to enable background music 🎵');
+      playJingle(BIRTHDAY_JINGLE);
+    });
+  } else {
+    bgm.pause();
+    $('#musicIcon').textContent = '🎵';
+    toast('Music paused');
+  }
+}
+$('#musicToggle').addEventListener('click', toggleMusic);
+
+/* ============================================================
+   ACT VIII — CAKE
+   ============================================================ */
+function setupCake(){
+  $('#blowBtn').addEventListener('click', ()=>{
+    const cake = $('#cake3d');
+    if(cake.classList.contains('blown')) return;
+    cake.classList.add('blown');
+    playJingle(BIRTHDAY_JINGLE);
+    spawnConfetti(innerWidth/2, innerHeight*0.6, 60);
+    setTimeout(()=>{
+      cake.classList.add('cut');
+      const wish = $('#wishInput').value.trim();
+      $('#wishMsg').textContent = wish
+        ? `Your wish — "${wish}" — has bloomed into the universe 🌸`
+        : `Your wish has bloomed into the universe 🌸`;
+      spawnHearts(innerWidth/2, innerHeight*0.55, 14);
+    }, 700);
+  });
+}
+
+/* ============================================================
+   ACT IX — ROSE GARDEN
+   ============================================================ */
+function buildRoseGarden(){
+  const bed = $('#gardenBed');
+  for(let i=0;i<CONFIG.gardenRoseCount;i++){
+    const r = document.createElement('div');
+    r.className = 'g-rose';
+    r.innerHTML = `<span class="gp"></span><span class="gp"></span><span class="gp"></span>`;
+    r.style.marginBottom = rand(0,18)+'px';
+    const quote = CONFIG.gardenQuotes[i % CONFIG.gardenQuotes.length];
+    r.addEventListener('click', (e)=>{
+      showRoseTip(r, quote);
+      spawnHearts(e.clientX, e.clientY, 5);
+    });
+    bed.appendChild(r);
+  }
+  // ambient butterflies
+  const garden = $('#act9');
+  for(let i=0;i<3;i++){
+    const b = document.createElement('div');
+    b.className = 'bfly'; b.textContent = '🦋';
+    b.style.top = rand(10,60)+'%';
+    b.style.animationDelay = rand(0,8)+'s';
+    b.style.animationDuration = rand(11,17)+'s';
+    garden.appendChild(b);
+  }
+}
+let activeTip;
+function showRoseTip(roseEl, text){
+  if(activeTip) activeTip.remove();
+  const tip = document.createElement('div');
+  tip.className = 'rose-tip tamil';
+  tip.textContent = text;
+  document.body.appendChild(tip);
+  const rect = roseEl.getBoundingClientRect();
+  tip.style.left = (rect.left + rect.width/2) + 'px';
+  tip.style.top = rect.top + 'px';
+  requestAnimationFrame(()=>tip.classList.add('show'));
+  activeTip = tip;
+  setTimeout(()=>{ tip.classList.remove('show'); setTimeout(()=>tip.remove(),300); }, 3200);
+}
+
+/* ============================================================
+   ACT X — FAMILY LOVE WALL
+   ============================================================ */
+function buildFamilyWall(){
+  const box = $('#familyWall');
+  CONFIG.familyWall.forEach(([who,msg])=>{
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.innerHTML = `<span class="who">${who}</span><p></p>`;
+    box.appendChild(note);
+    typeInto(note.querySelector('p'), msg);
+  });
+}
+function typeInto(el, text, speed=28){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting && !el.dataset.typed){
+        el.dataset.typed = '1';
+        let j=0;
+        const id = setInterval(()=>{
+          el.textContent = text.slice(0,j+1); j++;
+          if(j>=text.length) clearInterval(id);
+        }, speed);
+        io.disconnect();
+      }
+    });
+  }, {threshold:.4});
+  io.observe(el);
+}
+
+/* ============================================================
+   ACT XI — LETTER
+   ============================================================ */
+function buildLetter(){
+  const box = $('#letterBody');
+  CONFIG.letter.forEach(line=>{
+    const p = document.createElement('p');
+    p.textContent = line;
+    box.appendChild(p);
+  });
+  const sign = document.createElement('div');
+  sign.className = 'sign';
+  sign.textContent = CONFIG.letterSign;
+  box.appendChild(sign);
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+  }, {threshold:.5});
+  $$('p', box).forEach(p=>io.observe(p));
+}
+
+/* ============================================================
+   ACT XII — GRAND FINALE
+   ============================================================ */
+function buildFinale(){
+  const box = $('#finaleLines');
+  CONFIG.finaleLines.forEach(line=>{
+    const p = document.createElement('p');
+    p.className = 'tamil';
+    p.textContent = line;
+    box.appendChild(p);
+  });
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        $$('p', box).forEach((p,i)=>setTimeout(()=>p.classList.add('in'), i*450));
+        if(MOTION_FULL) fireworksShow(3);
+        io.disconnect();
+      }
+    });
+  }, {threshold:.6});
+  io.observe($('#act12'));
+}
+$('#loveBtn').addEventListener('click', ()=>{
+  let i=0;
+  const id = setInterval(()=>{
+    fireworksShow(1);
+    spawnConfetti(rand(innerWidth*0.2,innerWidth*0.8), rand(innerHeight*0.2,innerHeight*0.5), 40);
+    spawnHearts(rand(innerWidth*0.3,innerWidth*0.7), innerHeight*0.75, 8);
+    for(let k=0;k<8;k++) ambientPetals.push(spawnPetal());
+    i++;
+    if(i>=6) clearInterval(id);
+  }, 380);
+  playJingle(BIRTHDAY_JINGLE);
+  toast('❤️ For Rose Chithi, forever.');
+});
+$('#replayBtn').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============================================================
+   HERO-SPECIFIC WIRING
+   ============================================================ */
+function setupHero(){
+  buildRose($('#heroRose'), 12, 1);
+  $('#heroFireworks').addEventListener('click', ()=>fireworksShow(3));
+  const colors = ['#c9436b','#d9a75c','#e8678c','#f6d3de'];
+  for(let i=0;i<6;i++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = rand(4,92)+'%';
+    b.style.background = `radial-gradient(circle at 35% 25%, #fff8, ${pick(colors)})`;
+    b.style.animation = `riseBalloon ${rand(9,14)}s ease-in ${rand(0,5)}s infinite`;
+    $('#balloonLayer').appendChild(b);
+  }
+}
+const styleSheet3 = document.createElement('style');
+styleSheet3.textContent = `@keyframes riseBalloon{0%{transform:translateY(0) translateX(0);opacity:.9;}100%{transform:translateY(-130vh) translateX(40px);opacity:0;}}`;
+document.head.appendChild(styleSheet3);
+
+/* ============================================================
+   GSAP SCROLL REVEALS (per-section fade/rise on entry)
+   ============================================================ */
+function setupScrollReveals(){
+  if(!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  $$('.act .eyebrow, .act .chapter-title, .act > .act-inner > .lede').forEach(el=>{
+    gsap.from(el, {opacity:0, y:30, duration:1, ease:'power2.out',
+      scrollTrigger:{trigger:el, start:'top 85%'}});
+  });
+}
+
+/* ============================================================
+   BOOTSTRAP
+   ============================================================ */
+function init(){
+  setTheme('night');
+  seedAmbientPetals();
+  seedStars();
+  requestAnimationFrame(ambientLoop);
+  requestAnimationFrame(burstLoop);
+
+  runIntro();
+  typeLoop($('#typedText'), ['அம்மாவிற்கு அடுத்த அம்மா','என் இரண்டாவது தாய்','என் வாழ்வின் வரப்பிரசாதம்']);
+
+  buildSpine();
+  buildCarousel();
+  buildFamilyIcons();
+  buildTimeline();
+  buildGallery();
+  buildQuotesGarden();
+  buildReasons();
+  buildSurpriseRoom();
+  setupCake();
+  buildRoseGarden();
+  buildFamilyWall();
+  buildLetter();
+  buildFinale();
+  setupHero();
+  setupScrollReveals();
+
+  $('#galPrev').addEventListener('click', ()=>galNav(-1));
+  $('#galNext').addEventListener('click', ()=>galNav(1));
+  $('#galPlay').addEventListener('click', ()=>{
+    if(galAutoplay){ clearInterval(galAutoplay); galAutoplay=null; $('#galPlay').textContent='▶'; }
+    else { galAutoplay = setInterval(()=>galNav(1), 1800); $('#galPlay').textContent='⏸'; }
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
